@@ -119,6 +119,74 @@ def clean(
 
 
 @cli.command()
+def benchmark(
+    queries_file: Optional[Path] = typer.Option(None, "--queries-file", "-f", help="测试查询文件路径（JSON或文本）"),
+    query_type: str = typer.Option("standard", "--query-type", "-t", help="查询类型: standard, short, medium, long, all"),
+    iterations: int = typer.Option(10, "--iterations", "-i", help="查询迭代次数"),
+    concurrent_workers: str = typer.Option("1,5,10", "--workers", "-w", help="并发工作线程数（逗号分隔）"),
+    output_dir: Optional[Path] = typer.Option(None, "--output", "-o", help="结果输出目录"),
+    skip_index_build: bool = typer.Option(False, "--skip-build", help="跳过索引构建测试"),
+    skip_retrieval: bool = typer.Option(False, "--skip-retrieval", help="跳过检索测试"),
+    skip_query: bool = typer.Option(False, "--skip-query", help="跳过查询测试"),
+    skip_concurrent: bool = typer.Option(False, "--skip-concurrent", help="跳过并发测试"),
+    no_monitor: bool = typer.Option(False, "--no-monitor", help="禁用系统资源监控"),
+):
+    """
+    运行性能基准测试
+    
+    示例:
+        python src/main.py benchmark
+        python src/main.py benchmark --iterations 20 --workers "1,5,10,20"
+        python src/main.py benchmark --queries-file queries.json --output results/
+    """
+    from src.benchmark import BenchmarkRunner, BenchmarkConfig
+    from src.benchmark.test_data import get_test_queries
+    
+    try:
+        # 获取测试查询
+        test_queries = get_test_queries(
+            query_type=query_type,
+            custom_file=queries_file,
+        )
+        
+        if not test_queries:
+            logger.error("没有可用的测试查询")
+            raise typer.Exit(code=1)
+        
+        logger.info(f"使用 {len(test_queries)} 个测试查询")
+        
+        # 解析并发工作线程数
+        worker_list = [int(w.strip()) for w in concurrent_workers.split(",") if w.strip().isdigit()]
+        if not worker_list:
+            worker_list = [1, 5, 10]
+        
+        # 创建配置
+        config = BenchmarkConfig(
+            test_queries=test_queries,
+            test_index_build=not skip_index_build,
+            test_index_load=True,
+            test_retrieval=not skip_retrieval,
+            test_query=not skip_query,
+            query_iterations=iterations,
+            test_concurrent=not skip_concurrent,
+            concurrent_workers=worker_list,
+            monitor_system=not no_monitor,
+            output_dir=output_dir or Path("benchmark_results"),
+        )
+        
+        # 运行测试
+        runner = BenchmarkRunner(config)
+        result = runner.run()
+        
+        typer.echo(f"\n✅ 基准测试完成！")
+        typer.echo(f"结果已保存到: {config.output_dir}")
+        
+    except Exception as e:
+        logger.error(f"基准测试失败: {str(e)}", exc_info=True)
+        raise typer.Exit(code=1)
+
+
+@cli.command()
 def serve(
     host: str = typer.Option("0.0.0.0", "--host", help="服务器主机"),
     port: int = typer.Option(8000, "--port", help="服务器端口"),

@@ -30,7 +30,8 @@ class KnowledgeBaseBuilder:
             )
         return self.embed_model
     
-    def get_embedding_dimension(self):
+    def get_embedding_dimension(self) -> int:
+        """获取embedding维度"""
         embed_model = self._get_embed_model()
         if hasattr(embed_model, 'dim'):
             dimension = embed_model.dim

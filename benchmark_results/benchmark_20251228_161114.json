@@ -1,0 +1,148 @@
+{
+  "timestamp": 1766912527.614146,
+  "duration_seconds": 3052.743505001068,
+  "config": {
+    "test_queries": [
+      "什么是机器学习？",
+      "解释一下深度学习的基本概念",
+      "自然语言处理的主要应用有哪些？",
+      "什么是神经网络？",
+      "如何训练一个语言模型？",
+      "Transformer架构的核心思想是什么？",
+      "什么是注意力机制？",
+      "RAG系统的工作原理是什么？",
+      "向量数据库的作用是什么？",
+      "如何评估检索系统的性能？",
+      "什么是AI？",
+      "深度学习",
+      "NLP",
+      "请解释一下机器学习的基本原理和应用场景",
+      "什么是Transformer模型，它有什么优势？",
+      "RAG系统如何结合检索和生成？",
+      "请详细解释一下Transformer架构中的自注意力机制是如何工作的，以及它在自然语言处理任务中的优势是什么？",
+      "请说明RAG（检索增强生成）系统的完整工作流程，包括文档索引、查询检索和答案生成的各个步骤。",
+      "请比较一下传统的机器学习方法和深度学习方法在自然语言处理任务中的优缺点，并举例说明。"
+    ],
+    "test_index_build": true,
+    "test_index_load": true,
+    "test_retrieval": true,
+    "retrieval_top_k_values": [
+      1,
+      3,
+      5,
+      10
+    ],
+    "test_query": true,
+    "query_iterations": 10,
+    "test_concurrent": true,
+    "concurrent_workers": [
+      1,
+      5,
+      10
+    ],
+    "concurrent_queries_per_worker": 5,
+    "monitor_system": true,
+    "monitor_interval": 0.5,
+    "output_dir": "benchmark_results",
+    "save_detailed_results": true
+  },
+  "metrics": {
+    "operations": {
+      "concurrent_query": {
+        "count": 80,
+        "success_count": 65,
+        "success_rate": 0.8125,
+        "min_duration": 5.460726499557495,
+        "max_duration": 120.11261367797852,
+        "mean_duration": 77.40018082261085,
+        "median_duration": 88.95297908782959,
+        "stdev_duration": 36.61277888634139,
+        "p50_duration": 88.95297908782959,
+        "p95_duration": 120.09424710273743,
+        "p99_duration": 120.11261367797852,
+        "total_duration": 6192.014465808868,
+        "throughput": 0.01291986645731286
+      },
+      "index_load": {
+        "count": 1,
+        "success_count": 1,
+        "success_rate": 1.0,
+        "min_duration": 1.7131409645080566,
+        "max_duration": 1.7131409645080566,
+        "mean_duration": 1.7131409645080566,
+        "median_duration": 1.7131409645080566,
+        "stdev_duration": 0,
+        "p50_duration": 1.7131409645080566,
+        "p95_duration": 1.7131409645080566,
+        "p99_duration": 1.7131409645080566,
+        "total_duration": 1.7131409645080566,
+        "throughput": 0.5837231265362677
+      },
+      "query": {
+        "count": 190,
+        "success_count": 190,
+        "success_rate": 1.0,
+        "min_duration": 4.478005647659302,
+        "max_duration": 23.492773294448853,
+        "mean_duration": 11.437082955711766,
+        "median_duration": 11.682369351387024,
+        "stdev_duration": 4.881221176289233,
+        "p50_duration": 11.682369351387024,
+        "p95_duration": 23.439624309539795,
+        "p99_duration": 23.48953676223755,
+        "total_duration": 2173.0457615852356,
+        "throughput": 0.08743488211743645
+      },
+      "retrieval": {
+        "count": 76,
+        "success_count": 76,
+        "success_rate": 1.0,
+        "min_duration": 0.016334056854248047,
+        "max_duration": 0.03634309768676758,
+        "mean_duration": 0.023503701937826055,
+        "median_duration": 0.02297842502593994,
+        "stdev_duration": 0.0040956652274620345,
+        "p50_duration": 0.02297842502593994,
+        "p95_duration": 0.03278613090515137,
+        "p99_duration": 0.03634309768676758,
+        "total_duration": 1.7862813472747803,
+        "throughput": 42.54648917201567
+      },
+      "_all": {
+        "count": 347,
+        "success_count": 332,
+        "success_rate": 0.9567723342939481,
+        "min_duration": 0.016334056854248047,
+        "max_duration": 120.11261367797852,
+        "mean_duration": 24.11688659857604,
+        "median_duration": 11.669472694396973,
+        "stdev_duration": 34.53648665979855,
+        "p50_duration": 11.669472694396973,
+        "p95_duration": 112.82667922973633,
+        "p99_duration": 120.09424710273743,
+        "total_duration": 8368.559649705887,
+        "throughput": 0.0414647220698481
+      }
+    },
+    "system": {
+      "cpu": {
+        "mean": 14.94895816242822,
+        "max": 1246.9,
+        "min": 0.0
+      },
+      "memory_mb": {
+        "mean": 689.5670676527892,
+        "max": 753.1953125,
+        "min": 495.1171875
+      },
+      "memory_percent": {
+        "mean": 1.8787215801058355,
+        "max": 2.0520763680021337,
+        "min": 1.34895461897042
+      },
+      "sample_count": 6095
+    },
+    "total_operations": 347,
+    "total_system_samples": 6095
+  }
+}
